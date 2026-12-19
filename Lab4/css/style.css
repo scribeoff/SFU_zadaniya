@@ -1,0 +1,57 @@
+* { box-sizing:border-box }
+body { margin:0; background:#f6f3fa; color:#302447; font:16px "Segoe UI",sans-serif }
+main { width:min(940px,94%); margin:7vh auto }
+header { color:#704889; font-size:12px; font-weight:bold; letter-spacing:2px }
+h1 { font: bold clamp(28px,5vw,44px) Georgia,serif }
+h2 { font-size:18px }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:26px }
+.scene { position:relative; height:350px; overflow:hidden; border-radius:24px }
+.scene div { position:absolute }
+.night { background:linear-gradient(#292043,#695188 79%,#ab755e 79%,#80504c 82%) }
+.moon { width:52px; height:52px; top:25px; left:12%; border-radius:50%; box-shadow:12px 7px #ffe4a3 }
+.stars { width:4px; height:4px; border-radius:50%; left:50%; top:26px; background:white;
+  box-shadow:80px 25px white,106px 84px white, -123px 100px white, -94px 176px white, -30px 26px white, 120px -6px white }
+.cat,.work { width:260px; height:350px; left:50%; transform:translateX(-50%) }
+.body { width:126px; height:144px; left:60px; bottom:60px; background:#dc702f; border-radius:52% 52% 33% 33% }
+.body:after { content:""; position:absolute; inset:24px 29px 0; background:#ffe2af; border-radius:50% }
+.tail { width:102px; height:120px; right:6px; bottom:60px; border:24px solid #ee8b3c; border-left:0; border-top:0; border-radius:0 0 70% 0 }
+.tail:after { content:""; position:absolute; right:-24px; top:-9px; width:24px; height:32px; background:#ffe2af; border-radius:24px 24px 0 0 }
+.head { left:40px; top:104px; width:166px; height:119px; border-radius:48%; background:#ff9d49 }
+.ear { top:73px; left:47px; width:75px; height:80px; background:#ff9d49; clip-path:polygon(0 0,100% 54%,5% 100%) }
+.ear:before { content:""; position:absolute; inset:18px 20px 15px 11px; background:#d76852; clip-path:inherit }
+.mirror { transform:scaleX(-1) }
+.ear.mirror { left:124px }
+.stripe { width:12px; height:28px; left:77px; background:#c85c29; border-radius:0 0 12px 12px; box-shadow:-19px -1px 0 -3px #c85c29,19px -1px 0 -3px #c85c29 }
+.eye { width:25px; height:31px; border-radius:50%; background:radial-gradient(circle at 35% 30%,white 12%,#302037 15%); left:35px; top:43px }
+.eye.mirror { left:106px }
+.muzzle { top:70px; left:54px; width:30px; height:26px; border-radius:50%; background:#fff0d6; box-shadow:28px 0 #fff0d6 }
+.nose { left:75px; top:69px; width:16px; height:12px; background:#51303e; clip-path:polygon(0 0,100% 0,50% 100%) }
+.whiskers { left:-15px; top:78px; height:2px; width:49px; background:#ffebca; box-shadow:0 9px #ffebca; transform:rotate(-8deg) }
+.whiskers.mirror { left:132px; transform:rotate(8deg) }
+.paw { bottom:55px; left:71px; width:47px; height:24px; border-radius:24px 24px 12px 12px; background:#fff0d6 }
+.paw.mirror { left:128px }
+.day { background:linear-gradient(#f7d8ac,#ffedcd) }
+.board { top:252px; left:-120px; width:500px; height:98px; background:repeating-linear-gradient(3deg,#ac5734 0 6px,#b96039 7px 12px); border-top:13px solid #d88a55 }
+.nail { width:8px; height:86px; background:#475161; left:65px; top:180px; animation:drive 4.5s infinite }
+.nail:before { content:""; position:absolute; width:26px; height:7px; left:-9px; background:#394557; border-radius:3px }
+.hammer { width:176px; height:21px; left:69px; top:125px; background:linear-gradient(#b87037,#864326); border-radius:10px; transform-origin:94% 50%; animation:strike 4.5s infinite }
+.steel { width:42px; height:90px; left:-21px; top:-35px; border-radius:5px; background:linear-gradient(90deg,#38475d,#73899a,#344056); border-bottom:10px solid #273344 }
+.steel:before { content:""; position:absolute; left:39px; width:44px; height:36px; background:#344056; clip-path:polygon(0 0,65% 18%,100% 100%,52% 69%,0 66%) }
+@keyframes strike {
+  0%,10%,95%,100% { transform:rotate(39deg) }
+  21% { transform:none }
+  24%,47% { transform:translateY(22px) }
+  37% { transform:translateY(22px) rotate(39deg) }
+  50%,73% { transform:translateY(44px) }
+  63% { transform:translateY(44px) rotate(39deg) }
+  76% { transform:translateY(66px) }
+}
+@keyframes drive {
+  0%,21%,100% { transform:none }
+  24%,47% { transform:translateY(22px) }
+  50%,73% { transform:translateY(44px) }
+  76%,93% { transform:translateY(66px) }
+}
+label { display:inline-block; padding:12px; cursor:pointer; transition:background-color .2s; border-radius:10px }
+label:hover { background:#e9def4 }
+section:has(input:checked) .work div { animation-play-state:paused }

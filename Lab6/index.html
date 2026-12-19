@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка на визу</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+<main>
+<small>ВАРИАНТ 11 &nbsp; / &nbsp; ЛР 06</small>
+<h1>Заявка на визу</h1>
+<p>Учебная анкета. Используйте вымышленные данные. Все поля, кроме комментария, обязательны.</p>
+<form autocomplete="off">
+  <fieldset>
+    <legend>01 &nbsp; Заявитель</legend>
+    <label><span class="short">Фамилия</span><input type="text" name="surname" placeholder="Фамилия" required maxlength="60"></label>
+    <label><span class="short">Имя</span><input type="text" name="first" placeholder="Имя" required maxlength="60"></label>
+    <label>Дата рождения<input type="date" name="birth" min="1900-01-01" required></label>
+    <label><span class="short">Гражданство</span><input type="text" name="citizen" list="countries" placeholder="Гражданство" required maxlength="60"></label>
+    <label><span class="short">Электронная почта</span><input type="email" name="email" placeholder="Электронная почта" required></label>
+    <label><span class="short">Телефон</span><input type="tel" name="phone" placeholder="Телефон с кодом страны" required maxlength="24"></label>
+  </fieldset>
+  <fieldset>
+    <legend>02 &nbsp; Загранпаспорт</legend>
+    <label><span class="short">Номер документа</span><input type="text" name="passport" placeholder="Номер документа" maxlength="12" required></label>
+    <label>Действителен до<input type="date" name="expiry" required></label>
+  </fieldset>
+  <fieldset>
+    <legend>03 &nbsp; Поездка</legend>
+    <label><span class="short">Страна назначения</span><input type="text" name="country" list="countries" placeholder="Страна назначения" maxlength="60" required></label>
+    <datalist id="countries"><option>Россия</option><option>Китай</option><option>Франция</option><option>Италия</option><option>Япония</option></datalist>
+    <label>Цель поездки<select name="purpose" required><option value="">Выберите цель</option><option>Туризм</option><option>Учёба</option><option>Работа</option><option>Визит к близким</option></select></label>
+    <label>Дата въезда<input type="date" name="arrival" required></label>
+    <label>Дата выезда<input type="date" name="departure" required></label>
+    <label class="wide">Комментарий<textarea name="note" rows="2" maxlength="500" placeholder="Например, города по маршруту"></textarea></label>
+  </fieldset>
+  <label><input type="checkbox" name="confirmed" required> Подтверждаю правильность данных</label>
+  <div><button type="submit" >Оформить заявку</button>
+  <button type="reset">Очистить</button></div>
+</form>
+<output aria-live="polite"></output>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+* { box-sizing:border-box }
+body { margin:0; background:black; color:white; font:12px Arial,sans-serif }
+div { display:flex; flex-wrap:wrap; width:100% }
+.layout { max-width:1200px; margin:auto }
+.cell { height:150px; border:15px solid black; white-space:nowrap; align-items:center; justify-content:center }
+.b0 { background:#CD5C5C }
+.b1 { background:#DC143C }
+.b2 { background:#8B0000 }
+.b3 { background:#FFC0CB }
+.b4 { background:#FF69B4 }
+.b5 { background:#C71585 }
+.b6 { background:#ADFF2F }
+.b7 { background:#00FF00 }
+.b8 { background:#32CD32 }
+.b9 { background:#00FA9A }
+.b10 { background:#2E8B57 }
+.b11 { background:#006400 }
+.b12 { background:#9ACD32 }
+.b13 { background:#808000 }
+.b14 { background:#FFA07A }
+.b15 { background:#FF4500 }
+.b16 { background:#BC8F8F }
+.b17 { background:#F4A460 }
+.b18 { background:#D2691E }
+.b19 { background:#8B4513 }
+.b20 { background:#A52A2A }
+.b0 { width:calc(100% * 5 / 6) }
+.b2 { width:calc(100% / 6) }
+.b1,.b6,.b12,.b13 { display:none }
+.b3,.b7,.b16,.b17,.b19 { height:300px }
+.pair div,.b10,.b11,.orange div,.b16,.b17 { width:50% }
+.b20 { order:-1 }
+@media (max-width:380px) { .b2 { font-size:10px } }
+@media (min-width:768px) {
+  body { font-size:14px }
+  .b1,.b6,.b12 { display:flex }
+  .b0,.b7 { width:calc(200% / 3) }
+  .b1 { width:calc(100% / 6) }
+  .b3,.b19 { height:150px }
+  .b4,.b5 { width:50% }
+  .group,.orange .b15 { width:75% }
+  .b6 { width:25%; height:450px }
+  .pair,.b10,.b11,.b12 { width:calc(100% / 3) }
+  .pair div { width:100% }
+  .orange .b14,.brown > div { width:25% }
+  .b18 { height:300px; order:1 }
+  .b20 { order:0 }
+}
+@media (min-width:1200px) {
+  body { font-size:16px }
+  .b0 { width:50% }
+  .b1,.b2,.pair,.b10,.b11,.b12,.b13 { width:25% }
+  .b4 { width:calc(100% / 3) }
+  .b5 { width:calc(200% / 3) }
+  .b7 { width:75% }
+  .b13 { display:flex }
+  .orange { justify-content:space-around }
+  .orange .b14 { width:calc(100% / 6) }
+  .orange .b15 { width:50% }
+  .brown { flex-direction:column; height:300px }
+  .brown .b17,.brown .last { width:50%; height:150px }
+  .last div { width:50% }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Язык SQL</title>
+  <link rel="stylesheet" href="assets/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="top">
+<header><small>ЯЗЫКИ ПРОГРАММИРОВАНИЯ / 11</small>
+<h1>SQL от таблицы до первого запроса</h1></header>
+<nav aria-label="Содержание"><h2>Содержание</h2>
+<ol><li><a href="#history">История создания</a></li><li><a href="#review">Обзор языка</a></li><li><a href="#code">Примеры кода</a></li></ol></nav>
+<article>
+<section id="history"><h2>История создания</h2>
+<figure class="left"><img src="assets/0.svg" alt="Вехи развития SQL"><figcaption>От модели к языку</figcaption></figure>
+<p>В <time>1970</time> году исследователь IBM Эдгар Кодд описал реляционную модель данных. Представим библиотеку. Читателю достаточно знать автора и название книги. В каком шкафу хранится её карточка, знает библиотекарь. Подобным образом модель отделяет логическое описание данных от их физического хранения.</p>
+<p>В 1973 году в IBM начался проект System R. Дональд Чемберлин и Рэй Бойс разработали для него язык запросов <strong>SEQUEL</strong>. Позднее название сократили до SQL (Structured Query Language).</p></section>
+<section id="review"><h2>Краткий обзор языка</h2>
+<figure class="right"><img src="assets/1.svg" alt="Столбцы id и title"><figcaption>Таблица books</figcaption></figure>
+<p>SQL позволяет описать <em>желаемый результат</em>. Система управления базами данных выбирает способ поиска строк. В таблице books каждая строка представляет книгу, а столбцы хранят её свойства.</p>
+<ul><li>Первичный ключ id однозначно определяет запись.</li><li>Поле title хранит название книги.</li><li>Поле copies показывает число доступных экземпляров.</li></ul>
+<table><caption>Фонд библиотеки</caption>
+<thead><tr><th scope="col">id</th><th scope="col">title</th><th scope="col">copies</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>Дюна</td><td>2</td></tr>
+<tr><th scope="row">2</th><td>Солярис</td><td>0</td></tr>
+<tr><th scope="row">3</th><td>Марсианин</td><td>5</td></tr></tbody>
+<tfoot><tr><th colspan="2">Всего экземпляров</th><td>7</td></tr></tfoot></table></section>
+<section id="code"><h2>Примеры кода</h2>
+<p>Создадим таблицу и заполним её данными из примера.</p>
+<pre><code><span class="k">CREATE TABLE</span> books (
+    id <span class="s">INTEGER</span> <span class="k">PRIMARY KEY</span>,
+    title <span class="s">TEXT</span>,
+    copies <span class="s">INTEGER</span>
+);
+<span class="k">INSERT INTO</span> books <span class="k">VALUES</span>
+    (1, <span class="s">'Дюна'</span>, 2),
+    (2, <span class="s">'Солярис'</span>, 0),
+    (3, <span class="s">'Марсианин'</span>, 5);</code></pre>
+<p>Выберем доступные книги и начнём с тех, у которых больше всего экземпляров.</p>
+<pre><code><span class="k">SELECT</span> title, copies
+<span class="k">FROM</span> books
+<span class="k">WHERE</span> copies &gt; <span class="s">0</span>
+<span class="k">ORDER BY</span> copies <span class="k">DESC</span>;</code></pre>
+<div class="explanation"><figure class="center"><img src="assets/2.svg" alt="Из трёх книг доступны две"><figcaption>Результат отбора</figcaption></figure>
+<p>У «Соляриса» нет свободных экземпляров. Условие WHERE исключает эту строку из результата. В самой таблице запись остаётся.</p></div>
+<ul class="tools"><li>В консоли psql завершите запрос символом <kbd>;</kbd> и нажмите Enter.</li><li>Первая строка результата — <samp>Марсианин | 5</samp>.</li></ul></section></article>
+<footer><p><a href="https://www.ibm.com/think/topics/relational-databases">История реляционной модели</a> · <a href="https://www.postgresql.org/docs/current/tutorial-select.html">Запросы PostgreSQL</a> · <a href="#top">К началу</a></p>
+<details open><summary>Использованные теги и свойства CSS</summary><p>a, article, body, caption, code, details, div, em, figcaption, figure, footer, h1, h2, head, header, html, img, kbd, li, link, main, meta, nav, ol, p, pre, samp, section, small, span, strong, summary, table, tbody, td, tfoot, th, thead, time, title, tr, ul</p><p>background, background-color, border, border-bottom, border-collapse, border-radius, border-top, box-sizing, caption-side, clear, color, cursor, display, flex-wrap, float, font-display, font-family, font-size, font-weight, gap, height, letter-spacing, line-height, list-style-image, margin, margin-inline, margin-left, margin-right, margin-top, max-width, outline, outline-offset, overflow-wrap, overflow-x, padding, padding-block, padding-top, scroll-behavior, scroll-margin-top, src, tab-size, text-align, text-decoration-thickness, text-underline-offset, vertical-align, white-space, width, word-spacing</p></details></footer></main>
+</body>
+</html>
